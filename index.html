@@ -740,7 +740,6 @@
         box-shadow: 0 16px 38px rgba(0,0,0,.48), 0 0 18px rgba(195,149,255,.22), inset 0 1px rgba(255,255,255,.16);
         backface-visibility: hidden;
         transform: translate(-50%, -50%) rotateY(var(--orbit-angle)) translateZ(var(--carousel-radius, 180px)) rotateY(calc(0deg - var(--orbit-angle) - var(--carousel-rotation)));
-        will-change: transform;
         transition: border-color .2s ease, box-shadow .2s ease;
       }
 
@@ -1212,6 +1211,68 @@
         .hero::before,
         .eyebrow::before { animation: none; }
       }
+
+      /* Keep the logo glow in its own magenta, violet, and silver palette. */
+      :root {
+        --logo-magenta: #f22fd2;
+        --logo-magenta-rgb: 242, 47, 210;
+        --logo-violet-rgb: 121, 91, 255;
+        --logo-silver-rgb: 232, 244, 255;
+      }
+
+      .brand-dot {
+        color: var(--logo-magenta);
+      }
+
+      .brand img {
+        filter:
+          drop-shadow(0 0 3px rgba(var(--logo-silver-rgb), .68))
+          drop-shadow(0 0 9px rgba(var(--logo-magenta-rgb), .58))
+          drop-shadow(0 0 15px rgba(var(--logo-violet-rgb), .48));
+      }
+
+      .brand:hover img,
+      .brand:focus-visible img {
+        filter:
+          drop-shadow(0 0 4px rgba(var(--logo-silver-rgb), .9))
+          drop-shadow(0 0 12px rgba(var(--logo-magenta-rgb), .8))
+          drop-shadow(0 0 20px rgba(var(--logo-violet-rgb), .7));
+      }
+
+      /* Retain every primary destination in the narrow-screen navigation. */
+      @media (max-width: 580px) {
+        html { scroll-padding-top: 145px; }
+        .nav { display: flex; flex-wrap: wrap; }
+        .nav-right { flex-wrap: wrap; }
+        .nav-links {
+          display: flex;
+          order: 0;
+          width: 100%;
+          overflow-x: auto;
+          padding: 2px 0 5px;
+          scrollbar-width: thin;
+        }
+        .nav-links a { flex: 0 0 auto; font-size: .64rem; }
+        .search { order: 1; }
+        .login { order: 2; }
+        h1 {
+          max-width: 100%;
+          font-size: clamp(2rem, 10vw, 3.2rem);
+          line-height: 1.05;
+          letter-spacing: -.06em;
+        }
+        .card,
+        .tool,
+        .wiki-block,
+        .contact-box,
+        .wiki-nav,
+        .table-scroll,
+        .principles,
+        .search {
+          -webkit-backdrop-filter: none;
+          backdrop-filter: none;
+        }
+      }
     </style>
 </head>
 <body>
@@ -1321,7 +1382,7 @@
 
     <!-- FLAX OS guide; each wiki-block is an independent content component linked by the guide index. -->
     <section class="section wiki-section" id="flax-os-guide" aria-labelledby="wikiHeading"><div class="wrap"><p class="kicker">02 / The FLAX SYSTEM field guide</p><h2 id="wikiHeading">A system with a <span class="accent">story.</span></h2><p class="wiki-intro">FLAX SYSTEM is a Unix-like operating system project whose wiki describes six ideals and a defense-in-depth direction. This guide summarizes the published plans, philosophy, influences, and version listing; planned architecture is identified as such rather than presented as shipped functionality. <a href="https://github.com/flaxware/flax.system/wiki/Flax-OS" target="_blank" rel="noopener noreferrer">Read the FLAX OS wiki ↗</a></p>
-      <div class="wiki-layout"><nav class="wiki-nav" aria-label="FLAX SYSTEM guide sections"><strong>Guide index</strong><a href="#os-overview">Overview</a><a href="#os-story">The story</a><a href="#os-gallery">Screenshots</a><a href="#os-ideals">Six ideals</a><a href="#os-software">Plans &amp; packages</a><a href="#os-security">Security</a><a href="#os-architecture">Influences</a><a href="#os-philosophy">Conventions</a><a href="#os-release">Release</a><a href="#os-download">Download</a></nav>
+      <div class="wiki-layout"><nav class="wiki-nav" aria-label="FLAX SYSTEM guide sections"><strong>Guide index</strong><a href="#os-overview">Overview</a><a href="#os-story">The story</a><a href="#os-name">Name</a><a href="#os-live-boot">Live boot</a><a href="#os-neotron">NeoTron</a><a href="#os-gallery">Screenshots</a><a href="#os-ideals">Six ideals</a><a href="#os-software">Plans &amp; packages</a><a href="#os-security">Security</a><a href="#os-architecture">Influences</a><a href="#os-philosophy">Conventions</a><a href="#os-release">Release</a><a href="#os-download">Download</a></nav>
         <div class="wiki-content">
           <!-- Wiki overview component: each row keeps one source statement easy to update. -->
           <section class="wiki-block" id="os-overview">
@@ -1365,6 +1426,36 @@
               </table>
             </div>
             <p class="note">These are goals stated by the project, not certifications or independently verified properties.</p>
+          </section>
+          <section class="wiki-block" id="os-name">
+            <p class="wiki-label">Name · project meaning</p>
+            <h3>Why FLAX?</h3>
+            <p>The name FLAX comes from <strong>flux</strong>: a steady flow of ideas, change, and energy. It reflects the project’s interest in adaptable systems and ongoing experimentation.</p>
+          </section>
+          <section class="wiki-block" id="os-live-boot">
+            <p class="wiki-label">Using the system · live media</p>
+            <h3>Live Boot: CD and USB</h3>
+            <p>A Live Boot starts an operating system from removable media without first installing it to the computer’s internal drive. A Live CD uses an optical disc; a Live USB uses a flash drive. The exact startup and persistence options depend on the image and release.</p>
+            <div class="table-scroll">
+              <table class="soft-table wiki-table">
+                <thead><tr><th scope="col">Use</th><th scope="col">What it helps with</th></tr></thead>
+                <tbody>
+                  <tr><td>Try before installing</td><td>Explore the desktop and check basic hardware compatibility before choosing whether to install.</td></tr>
+                  <tr><td>Install or recover</td><td>Boot an installer, diagnose a computer that will not start normally, or access recovery tools.</td></tr>
+                  <tr><td>Portable session</td><td>Use the environment on a compatible computer without making it the installed operating system. A Live USB may offer optional persistence; a standard Live CD is generally read-only.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="note">Live media is not automatically private or persistent: settings, network activity, and data handling depend on the image. Save important files elsewhere, and do not assume internal disks are untouched if you choose installer or disk tools.</p>
+          </section>
+          <section class="wiki-block" id="os-neotron">
+            <p class="wiki-label">NeoTron · project direction</p>
+            <h3>FLAX OS NeoTron</h3>
+            <p>NeoTron is a FLAX OS direction based on the <a href="https://redox-os.org/" target="_blank" rel="noopener noreferrer">Redox operating system</a> and using the <a href="https://github.com/pop-os/cosmic-epoch" target="_blank" rel="noopener noreferrer">COSMIC desktop</a>. Redox is a Rust-based operating system built around a microkernel; COSMIC supplies the desktop environment and applications. This describes the project direction, not a guarantee that every planned component is available in a released build.</p>
+            <h4>Why choose a microkernel?</h4>
+            <p>A microkernel keeps a smaller set of core mechanisms in privileged kernel space and moves more services and drivers into separate user-space processes. Compared with a traditional monolithic design, that separation can limit how much privileged code is exposed, contain some service failures, and make components easier to isolate, replace, or restart.</p>
+            <p>These are potential design advantages, not automatic security or reliability guarantees. Communication between separate services adds complexity and can add performance overhead; a well-engineered monolithic kernel can also be fast and secure. The right outcome depends on implementation, maintenance, and the threat model.</p>
+            <div class="wiki-links"><a class="wiki-link" href="https://github.com/redox-os/redox" target="_blank" rel="noopener noreferrer">Redox project ↗</a><a class="wiki-link" href="https://github.com/pop-os/cosmic-epoch" target="_blank" rel="noopener noreferrer">COSMIC project ↗</a></div>
           </section>
           <section class="wiki-block" id="os-gallery">
             <p class="wiki-label">Visual tour</p>
@@ -1440,150 +1531,491 @@
   <footer class="footer"><div class="wrap footer-inner"><p>© <span id="year"></span> Flaxware · Built with curiosity.</p><div class="footer-links"><a href="https://github.com/flaxware" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="mailto:superflax.step808@passfwd.com">Contact ↗</a></div></div></footer>
   <script>
     (()=>{
-      // Galaxy canvas: layered stars and nebulae; disabled for reduced-motion preferences.
-      const canvas=document.getElementById("threadCanvas"),context=canvas?.getContext("2d");
-      if(canvas&&context&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
-        const coarsePointer=matchMedia("(pointer: coarse)").matches;
-        const clouds=[
-          {x:.16,y:.27,r:.42,color:"128,72,194",phase:.4},
-          {x:.79,y:.39,r:.38,color:"62,115,190",phase:2.1},
-          {x:.54,y:.83,r:.44,color:"171,63,164",phase:4.2}
-        ];
-        let width=0,height=0,dpr=1,raf=0,lastFrame=0,stars=[];
-        const pointer={x:0,y:0,targetX:0,targetY:0};
-        const random=(min,max)=>Math.random()*(max-min)+min;
-        const resize=()=>{
-          dpr=Math.min(devicePixelRatio||1,coarsePointer?1:1.4);
-          width=innerWidth;height=innerHeight;
-          canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
-          context.setTransform(dpr,0,0,dpr,0,0);
-          const count=Math.max(coarsePointer?38:72,Math.min(coarsePointer?78:170,Math.round(width*height/(coarsePointer?7200:9200))));
-          stars=Array.from({length:count},()=>({x:Math.random(),y:Math.random(),depth:random(.08,1),size:random(.35,1.35),phase:random(0,Math.PI*2),speed:random(.000003,.000012)}));
-        };
-        const draw=timestamp=>{
-          raf=0;
-          if(document.hidden)return;
-          if(timestamp-lastFrame<(coarsePointer?1000/24:1000/36)){raf=requestAnimationFrame(draw);return}
-          const elapsed=Math.min(timestamp-lastFrame,50);
-          lastFrame=timestamp;
-          const driftX=Math.sin(timestamp*.00009)*.035,driftY=Math.cos(timestamp*.00007)*.025;
-          pointer.x+=(pointer.targetX+driftX-pointer.x)*.035;
-          pointer.y+=(pointer.targetY+driftY-pointer.y)*.035;
-          context.clearRect(0,0,width,height);
-          context.globalCompositeOperation="screen";
-          for(const cloud of clouds){
-            const sway=Math.sin(timestamp*.000035+cloud.phase)*.025;
-            const x=(cloud.x+sway-pointer.x*.035)*width;
-            const y=(cloud.y+Math.cos(timestamp*.00003+cloud.phase)*.018-pointer.y*.035)*height;
-            const radius=Math.max(width,height)*cloud.r;
-            const haze=context.createRadialGradient(x,y,0,x,y,radius);
-            haze.addColorStop(0,`rgba(${cloud.color},.07)`);
-            haze.addColorStop(.38,`rgba(${cloud.color},.03)`);
-            haze.addColorStop(1,`rgba(${cloud.color},0)`);
-            context.fillStyle=haze;
-            context.fillRect(x-radius,y-radius,radius*2,radius*2);
+      // Draw a lightweight 3D-style atom field in canvas so it works without WebGL.
+      class AtomFluxBackground {
+        constructor(canvas) {
+          this.canvas = canvas;
+          this.context = canvas?.getContext("2d", { alpha: true });
+          this.motionPreference = matchMedia("(prefers-reduced-motion: reduce)");
+          this.coarsePointer = matchMedia("(pointer: coarse)").matches;
+          this.lowPower = (navigator.hardwareConcurrency || 4) <= 2;
+          this.pointer = { x: 0, y: 0, targetX: 0, targetY: 0 };
+          // Normalized positions and scales keep the atom layout responsive.
+          this.atoms = [
+            { x: .77, y: .28, scale: 1, phase: 0, color: "242,47,210" },
+            { x: .2, y: .61, scale: .68, phase: 2.2, color: "121,91,255" },
+            { x: .82, y: .82, scale: .58, phase: 4.1, color: "232,244,255" }
+          ];
+          this.frame = 0;
+          this.lastFrame = 0;
+          this.width = 0;
+          this.height = 0;
+          this.pixelRatio = 1;
+          if (!this.context) return;
+          this.resize();
+          addEventListener("resize", () => this.resize(), { passive: true });
+          addEventListener("pointermove", event => this.trackPointer(event), { passive: true });
+          addEventListener("pointerleave", () => this.resetPointer(), { passive: true });
+          document.addEventListener("visibilitychange", () => this.onVisibilityChange());
+          this.motionPreference.addEventListener?.("change", () => this.onMotionPreferenceChange());
+          this.renderStaticFrame();
+          this.start();
+        }
+
+        resize() {
+          this.width = innerWidth;
+          this.height = innerHeight;
+          const ratioLimit = this.coarsePointer || this.lowPower ? 1 : 1.25;
+          this.pixelRatio = Math.min(devicePixelRatio || 1, ratioLimit);
+          this.canvas.width = Math.round(this.width * this.pixelRatio);
+          this.canvas.height = Math.round(this.height * this.pixelRatio);
+          this.context.setTransform(this.pixelRatio, 0, 0, this.pixelRatio, 0, 0);
+          this.renderStaticFrame();
+        }
+
+        trackPointer(event) {
+          this.pointer.targetX = (event.clientX / Math.max(this.width, 1) - .5) * 2;
+          this.pointer.targetY = (event.clientY / Math.max(this.height, 1) - .5) * 2;
+        }
+
+        resetPointer() {
+          this.pointer.targetX = 0;
+          this.pointer.targetY = 0;
+        }
+
+        onVisibilityChange() {
+          if (document.hidden) {
+            cancelAnimationFrame(this.frame);
+            this.frame = 0;
+          } else {
+            this.lastFrame = 0;
+            this.start();
           }
-          context.globalCompositeOperation="source-over";
-          for(const star of stars){
-            star.x+=star.speed*(.35+star.depth)*elapsed;
-            if(star.x>1.08)star.x=-.08;
-            const scale=.62+star.depth*.9+pointer.y*star.depth*.1;
-            const x=(star.x-.5)*width*scale+width*.5-pointer.x*(6+star.depth*58);
-            const y=(star.y-.5)*height*scale+height*.5-pointer.y*(5+star.depth*46);
-            if(x< -4||x>width+4||y< -4||y>height+4)continue;
-            const twinkle=.55+Math.sin(timestamp*.0012+star.phase)*.3;
-            const radius=star.size*(.35+star.depth*1.1);
-            const near=Math.hypot(pointer.targetX*width*.5+width*.5-x,pointer.targetY*height*.5+height*.5-y);
-            const glow=near<130?(1-near/130)*.38:0;
+        }
+
+        onMotionPreferenceChange() {
+          if (this.motionPreference.matches) {
+            cancelAnimationFrame(this.frame);
+            this.frame = 0;
+            this.renderStaticFrame();
+          } else {
+            this.start();
+          }
+        }
+
+        renderStaticFrame() {
+          if (!this.context || !this.width || !this.height) return;
+          this.draw(0);
+        }
+
+        start() {
+          if (!this.motionPreference.matches && !document.hidden && !this.frame) {
+            this.frame = requestAnimationFrame(time => this.draw(time));
+          }
+        }
+
+        draw(timestamp) {
+          this.frame = 0;
+          if (!this.context || document.hidden) return;
+          const interval = this.coarsePointer || this.lowPower ? 1000 / 20 : 1000 / 30;
+          if (timestamp && timestamp - this.lastFrame < interval) {
+            this.frame = requestAnimationFrame(time => this.draw(time));
+            return;
+          }
+          this.lastFrame = timestamp;
+          const time = this.motionPreference.matches ? 0 : timestamp;
+          this.pointer.x += (this.pointer.targetX - this.pointer.x) * .045;
+          this.pointer.y += (this.pointer.targetY - this.pointer.y) * .045;
+          this.context.clearRect(0, 0, this.width, this.height);
+          this.atoms.forEach(atom => this.drawAtom(atom, time));
+          if (!this.motionPreference.matches) {
+            this.frame = requestAnimationFrame(nextTime => this.draw(nextTime));
+          }
+        }
+
+        drawAtom(atom, time) {
+          const context = this.context;
+          const depth = atom.scale;
+          const centerX = atom.x * this.width - this.pointer.x * 17 * depth;
+          const centerY = atom.y * this.height - this.pointer.y * 13 * depth;
+          const radius = Math.max(24, Math.min(this.width, this.height) * .18 * depth);
+          const spin = time * .00012 + atom.phase;
+          const colors = [atom.color, "121,91,255", "232,244,255"];
+          context.save();
+          context.lineWidth = 1;
+          context.globalAlpha = .38;
+
+          for (let ring = 0; ring < 3; ring++) {
+            const rotation = spin + ring * Math.PI / 3;
+            const tilt = .34 + ring * .18;
             context.beginPath();
-            context.arc(x,y,radius,0,Math.PI*2);
-            context.fillStyle=`rgba(${star.depth>.74?"220,211,255":"177,190,255"},${Math.min(.72,twinkle*(.15+star.depth*.4)+glow*.65).toFixed(3)})`;
-            context.fill();
-            if(star.depth>.82&&star.size>1.05){
-              context.beginPath();
-              context.arc(x,y,radius*2.7,0,Math.PI*2);
-              context.fillStyle=`rgba(183,153,255,${(.045+glow*.08).toFixed(3)})`;
-              context.fill();
+            for (let step = 0; step <= 64; step++) {
+              const angle = step / 64 * Math.PI * 2;
+              const localX = Math.cos(angle) * radius;
+              const localY = Math.sin(angle) * radius * tilt;
+              const x = centerX + localX * Math.cos(rotation) - localY * Math.sin(rotation);
+              const y = centerY + localX * Math.sin(rotation) * .34 + localY * Math.cos(rotation);
+              if (step === 0) context.moveTo(x, y);
+              else context.lineTo(x, y);
             }
+            context.strokeStyle = `rgba(${colors[ring]},.62)`;
+            context.stroke();
+
+            const electronAngle = spin * (ring % 2 ? -1 : 1) + ring * 2.1;
+            const electronX = centerX + Math.cos(electronAngle) * radius * Math.cos(rotation) - Math.sin(electronAngle) * radius * tilt * Math.sin(rotation);
+            const electronY = centerY + Math.cos(electronAngle) * radius * Math.sin(rotation) * .34 + Math.sin(electronAngle) * radius * tilt * Math.cos(rotation);
+            context.beginPath();
+            context.arc(electronX, electronY, Math.max(1.7, 2.5 * depth), 0, Math.PI * 2);
+            context.fillStyle = `rgba(${colors[ring]},.95)`;
+            context.fill();
           }
-          raf=requestAnimationFrame(draw);
-        };
-        const start=()=>{if(!document.hidden&&!raf)raf=requestAnimationFrame(draw)};
-        resize();start();
-        addEventListener("resize",resize,{passive:true});
-        addEventListener("pointermove",event=>{
-          pointer.targetX=(event.clientX/Math.max(width,1)-.5)*2;
-          pointer.targetY=(event.clientY/Math.max(height,1)-.5)*2;
-        },{passive:true});
-        addEventListener("pointerleave",()=>{pointer.targetX=0;pointer.targetY=0},{passive:true});
-        document.addEventListener("visibilitychange",()=>{
-          if(document.hidden){cancelAnimationFrame(raf);raf=0}
-          else{lastFrame=0;start()}
-        });
+
+          const nucleus = context.createRadialGradient(centerX, centerY, 0, centerX, centerY, 9 * depth);
+          nucleus.addColorStop(0, "rgba(255,255,255,.92)");
+          nucleus.addColorStop(.3, `rgba(${atom.color},.78)`);
+          nucleus.addColorStop(1, `rgba(${atom.color},0)`);
+          context.globalAlpha = .72;
+          context.fillStyle = nucleus;
+          context.beginPath();
+          context.arc(centerX, centerY, 9 * depth, 0, Math.PI * 2);
+          context.fill();
+          context.restore();
+        }
       }
-      // Pointer tilt is limited to fine pointers and disabled when reduced motion is requested.
-      if(matchMedia("(hover: hover) and (pointer: fine)").matches&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
-        document.querySelectorAll(".project, .tool, .contact-box").forEach(card=>{
-          const screenshotLinks=card.querySelectorAll(".screenshots a");
-          card.addEventListener("pointermove",event=>{
-            if(event.pointerType!=="mouse")return;
-            const bounds=card.getBoundingClientRect(),x=(event.clientX-bounds.left)/bounds.width-.5,y=(event.clientY-bounds.top)/bounds.height-.5;
-            card.style.setProperty("--tilt-x",`${(-y*14).toFixed(2)}deg`);
-            card.style.setProperty("--tilt-y",`${(x*18).toFixed(2)}deg`);
-            card.style.setProperty("--pointer-x",`${((event.clientX-bounds.left)/bounds.width*100).toFixed(2)}%`);
-            card.style.setProperty("--pointer-y",`${((event.clientY-bounds.top)/bounds.height*100).toFixed(2)}%`);
-            screenshotLinks.forEach((link,index)=>{
-              const spread=index-1;
-              link.style.setProperty("--shot-tilt-x",`${(y*spread*3).toFixed(2)}deg`);
-              link.style.setProperty("--shot-tilt-y",`${(x*spread*5).toFixed(2)}deg`);
+
+      // Reusable tilt controller; motion and touch behavior remain opt-in by capability.
+      class PointerTiltEffect {
+        constructor(selector) {
+          if (!matchMedia("(hover: hover) and (pointer: fine)").matches ||
+              matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+          document.querySelectorAll(selector).forEach(card => this.attach(card));
+        }
+
+        attach(card) {
+          const screenshots = card.querySelectorAll(".screenshots a");
+          card.addEventListener("pointermove", event => {
+            if (event.pointerType !== "mouse") return;
+            const bounds = card.getBoundingClientRect();
+            if (!bounds.width || !bounds.height) return;
+            const x = (event.clientX - bounds.left) / bounds.width - .5;
+            const y = (event.clientY - bounds.top) / bounds.height - .5;
+            card.style.setProperty("--tilt-x", `${(-y * 14).toFixed(2)}deg`);
+            card.style.setProperty("--tilt-y", `${(x * 18).toFixed(2)}deg`);
+            card.style.setProperty("--pointer-x", `${((x + .5) * 100).toFixed(2)}%`);
+            card.style.setProperty("--pointer-y", `${((y + .5) * 100).toFixed(2)}%`);
+            screenshots.forEach((link, index) => {
+              const spread = index - 1;
+              link.style.setProperty("--shot-tilt-x", `${(y * spread * 3).toFixed(2)}deg`);
+              link.style.setProperty("--shot-tilt-y", `${(x * spread * 5).toFixed(2)}deg`);
             });
             card.classList.add("is-tilting");
           });
-          card.addEventListener("pointerleave",()=>{
-            card.classList.remove("is-tilting");
-            card.style.removeProperty("--tilt-x");
-            card.style.removeProperty("--tilt-y");
-            card.style.removeProperty("--pointer-x");
-            card.style.removeProperty("--pointer-y");
-            screenshotLinks.forEach(link=>{
-              link.style.removeProperty("--shot-tilt-x");
-              link.style.removeProperty("--shot-tilt-y");
-            });
+          card.addEventListener("pointerleave", () => this.reset(card, screenshots));
+        }
+
+        reset(card, screenshots) {
+          card.classList.remove("is-tilting");
+          ["--tilt-x", "--tilt-y", "--pointer-x", "--pointer-y"].forEach(name => card.style.removeProperty(name));
+          screenshots.forEach(link => {
+            link.style.removeProperty("--shot-tilt-x");
+            link.style.removeProperty("--shot-tilt-y");
           });
-        });
+        }
       }
-      // Screenshot carousel sizing, navigation, keyboard support, and drag handling.
-      const osGallery=document.getElementById("osGallery"),galleryFrame=osGallery.closest(".wiki-gallery"),galleryCamera=galleryFrame.querySelector(".carousel-camera"),osGalleryToggle=document.getElementById("osGalleryToggle"),osGalleryStatus=document.getElementById("osGalleryStatus"),osGalleryPrevious=document.getElementById("osGalleryPrevious"),osGalleryNext=document.getElementById("osGalleryNext"),gallerySlides=osGallery.querySelectorAll("figure"),galleryAnimation=()=>osGallery.getAnimations().find(animation=>animation.animationName==="os-gallery-orbit"),reducedMotion=matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const galleryDuration=Number(galleryAnimation()?.effect?.getTiming().duration);
-      const galleryProgress=()=>{const time=Number(galleryAnimation()?.currentTime||0);return Number.isFinite(galleryDuration)&&galleryDuration>0?((time%galleryDuration)+galleryDuration)%galleryDuration/galleryDuration:0};
-      const currentScreenshot=()=>{const step=Math.round(galleryProgress()*gallerySlides.length)%gallerySlides.length;return(gallerySlides.length-step)%gallerySlides.length};
-      const sizeGallery=()=>{const cardWidth=Math.min(galleryFrame.clientWidth*.68,300),cardHeight=cardWidth/Number(galleryFrame.dataset.aspectRatio||1.6),count=Math.max(gallerySlides.length,3),spread=.85,pitch=(cardWidth+25)*spread,radius=Math.max(pitch/(2*Math.sin(Math.PI/count)),cardWidth*.6),tilt=Number(galleryFrame.dataset.tilt)||0,tiltRadians=tilt*Math.PI/180,spanX=2*radius+cardWidth,spanY=cardHeight*Math.cos(tiltRadians)+2*radius*Math.abs(Math.sin(tiltRadians)),fit=Math.min(1,(galleryFrame.clientWidth-12)/spanX,(galleryFrame.clientHeight-12)/spanY);galleryFrame.style.setProperty("--carousel-card-width",`${cardWidth}px`);galleryCamera.style.setProperty("--carousel-radius",`${radius}px`);galleryCamera.style.setProperty("--carousel-tilt",`${tilt}deg`);if(reducedMotion)galleryCamera.style.removeProperty("transform");else galleryCamera.style.transform=`translate3d(0, 0, ${(-radius*fit).toFixed(2)}px) rotateX(${tilt}deg) scale(${fit.toFixed(3)})`};
-      sizeGallery();
-      new ResizeObserver(sizeGallery).observe(galleryFrame);
-      const setGalleryPaused=paused=>{osGallery.classList.toggle("is-paused",paused);const animation=galleryAnimation();if(paused)animation?.pause();else animation?.play();osGalleryToggle.setAttribute("aria-pressed",String(paused));osGalleryToggle.setAttribute("aria-label",paused?"Resume screenshot rotation":"Pause screenshot rotation");osGalleryToggle.textContent=paused?"▶":"Ⅱ";osGalleryStatus.textContent=paused?"Screenshot rotation paused.":"Automatic screenshot rotation resumed."};
-      const showScreenshot=direction=>{const animation=galleryAnimation();if(!animation||!Number.isFinite(galleryDuration)||!gallerySlides.length)return;const next=(currentScreenshot()+direction+gallerySlides.length)%gallerySlides.length;osGallery.classList.add("is-paused");animation.pause();animation.currentTime=((gallerySlides.length-next)%gallerySlides.length)*galleryDuration/gallerySlides.length;osGalleryToggle.setAttribute("aria-pressed","true");osGalleryToggle.setAttribute("aria-label","Resume screenshot rotation");osGalleryToggle.textContent="▶";osGalleryStatus.textContent=`Showing FLAX SYSTEM screenshot ${next+1} of ${gallerySlides.length}. Rotation paused.`};
-      osGalleryToggle.addEventListener("click",()=>setGalleryPaused(osGalleryToggle.getAttribute("aria-pressed")!=="true"));
-      osGalleryPrevious.addEventListener("click",()=>showScreenshot(-1));
-      osGalleryNext.addEventListener("click",()=>showScreenshot(1));
-      osGallery.addEventListener("keydown",event=>{if(event.key==="ArrowLeft"){event.preventDefault();showScreenshot(-1)}else if(event.key==="ArrowRight"){event.preventDefault();showScreenshot(1)}});
-      let pointerStart=null,suppressGalleryClick=false;
-      galleryFrame.addEventListener("pointerdown",event=>{if(event.target.closest("button")||event.button!==0)return;const animation=galleryAnimation();if(!animation)return;pointerStart={id:event.pointerId,x:event.clientX,time:Number(animation.currentTime||0),width:galleryFrame.clientWidth,moved:false}});
-      document.addEventListener("pointermove",event=>{if(!pointerStart||event.pointerId!==pointerStart.id)return;const delta=event.clientX-pointerStart.x;if(Math.abs(delta)>5){pointerStart.moved=true;const animation=galleryAnimation();animation?.pause();osGallery.classList.add("is-paused");if(animation&&galleryDuration>0)animation.currentTime=pointerStart.time-delta/pointerStart.width*galleryDuration}});
-      const finishGalleryDrag=event=>{if(!pointerStart||event.pointerId!==pointerStart.id)return;if(pointerStart.moved){suppressGalleryClick=true;setTimeout(()=>{suppressGalleryClick=false},0);osGalleryToggle.setAttribute("aria-pressed","true");osGalleryToggle.setAttribute("aria-label","Resume screenshot rotation");osGalleryToggle.textContent="▶";osGalleryStatus.textContent=`Showing FLAX SYSTEM screenshot ${currentScreenshot()+1} of ${gallerySlides.length}. Rotation paused.`}pointerStart=null};
-      document.addEventListener("pointerup",finishGalleryDrag);
-      document.addEventListener("pointercancel",finishGalleryDrag);
-      galleryFrame.addEventListener("click",event=>{if(suppressGalleryClick){event.preventDefault();event.stopPropagation();suppressGalleryClick=false}},true);
-      document.getElementById("year").textContent=new Date().getFullYear();
-      // Search engine URLs and submit behavior.
-      const engines={flaxgo:"https://flaxware.github.io/flaxgo?q=",duckduckgo:"https://duckduckgo.com/?q=",brave:"https://search.brave.com/search?q=",startpage:"https://www.startpage.com/sp/search?query=",wikipedia:"https://en.wikipedia.org/w/index.php?search=",youtube:"https://www.youtube.com/results?search_query=",reddit:"https://www.reddit.com/search/?q="};
-      const form=document.getElementById("searchForm"),query=document.getElementById("query"),engine=document.getElementById("engine");
-      try{const saved=localStorage.getItem("flaxgo-engine");if(saved&&engines[saved])engine.value=saved}catch(_){}
-      engine.addEventListener("change",()=>{try{localStorage.setItem("flaxgo-engine",engine.value)}catch(_){}});
-      form.addEventListener("submit",event=>{event.preventDefault();const term=query.value.trim(),base=engines[engine.value];if(!term){query.focus();return}if(base)location.assign(base+encodeURIComponent(term))});
-      document.addEventListener("keydown",event=>{const target=event.target,typing=target instanceof HTMLElement&&(target.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName));if(event.key==="/"&&!typing&&!event.altKey&&!event.ctrlKey&&!event.metaKey){event.preventDefault();query.focus()}});
-      // Privacy tools only run after an explicit user action; local signals stay in this page.
-      const toggle=document.getElementById("checksToggle"),panel=document.getElementById("checksPanel");toggle.addEventListener("click",()=>{const open=toggle.getAttribute("aria-expanded")!=="true";toggle.setAttribute("aria-expanded",String(open));panel.hidden=!open});
-      document.getElementById("readSignals").addEventListener("click",()=>{const list=document.getElementById("signalList"),rows=[];const add=(label,value)=>rows.push([label,value===undefined||value===null||value===""?"Not available":String(value)]);const pref=query=>{try{return matchMedia(query).matches?"Yes":"No"}catch(_){return"Not available"}};let timezone="Not available";try{timezone=Intl.DateTimeFormat().resolvedOptions().timeZone||timezone}catch(_){}add("Browser",navigator.userAgent);add("Platform",navigator.userAgentData?.platform||navigator.platform);add("Language",navigator.language);add("Time zone",timezone);add("Cookies enabled",navigator.cookieEnabled?"Yes":"No");add("Do Not Track",navigator.doNotTrack||"Not set");add("Logical CPU cores",navigator.hardwareConcurrency);add("Approx. device memory (GB)",navigator.deviceMemory);add("Screen size (CSS px)",`${screen.width} × ${screen.height}`);add("Viewport size (CSS px)",`${innerWidth} × ${innerHeight}`);add("Device pixel ratio",devicePixelRatio);add("Dark color scheme",pref("(prefers-color-scheme: dark)"));add("Reduced motion",pref("(prefers-reduced-motion: reduce)"));add("Coarse pointer",pref("(pointer: coarse)"));list.replaceChildren(...rows.map(([label,value])=>{const row=document.createElement("div");row.className="local-row";const name=document.createElement("span");name.textContent=label;const output=document.createElement("output");output.textContent=value;row.append(name,output);return row}))});
+
+      // Each controller owns one page feature to keep future changes localized.
+      class ScreenshotGallery {
+        constructor() {
+          this.gallery = document.getElementById("osGallery");
+          if (!this.gallery) return;
+          this.frame = this.gallery.closest(".wiki-gallery");
+          this.camera = this.frame?.querySelector(".carousel-camera");
+          this.toggle = document.getElementById("osGalleryToggle");
+          this.status = document.getElementById("osGalleryStatus");
+          this.previous = document.getElementById("osGalleryPrevious");
+          this.next = document.getElementById("osGalleryNext");
+          this.slides = [...this.gallery.querySelectorAll("figure")];
+          this.reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+          this.pointerStart = null;
+          this.suppressClick = false;
+          this.userPaused = false;
+          this.isVisible = true;
+          if (!this.frame || !this.camera || !this.toggle || !this.status) return;
+          this.size();
+          if ("ResizeObserver" in window) new ResizeObserver(() => this.size()).observe(this.frame);
+          else addEventListener("resize", () => this.size(), { passive: true });
+          this.bindControls();
+          if ("IntersectionObserver" in window) {
+            this.isVisible = false;
+            this.visibilityObserver = new IntersectionObserver(entries => {
+              this.isVisible = entries[0].isIntersecting;
+              this.syncPlayback();
+            }, { rootMargin: "120px" });
+            this.visibilityObserver.observe(this.frame);
+          }
+          document.addEventListener("visibilitychange", () => this.syncPlayback());
+        }
+
+        animation() {
+          return this.gallery.getAnimations?.().find(item => item.animationName === "os-gallery-orbit");
+        }
+
+        duration() {
+          return Number(this.animation()?.effect?.getTiming().duration);
+        }
+
+        progress() {
+          const duration = this.duration();
+          const time = Number(this.animation()?.currentTime || 0);
+          return Number.isFinite(duration) && duration > 0
+            ? ((time % duration) + duration) % duration / duration
+            : 0;
+        }
+
+        currentIndex() {
+          const step = Math.round(this.progress() * this.slides.length) % this.slides.length;
+          return (this.slides.length - step) % this.slides.length;
+        }
+
+        size() {
+          if (!this.frame.clientWidth || !this.frame.clientHeight) return;
+          const cardWidth = Math.min(this.frame.clientWidth * .68, 300);
+          const cardHeight = cardWidth / Number(this.frame.dataset.aspectRatio || 1.6);
+          const count = Math.max(this.slides.length, 3);
+          const pitch = (cardWidth + 25) * .85;
+          const radius = Math.max(pitch / (2 * Math.sin(Math.PI / count)), cardWidth * .6);
+          const tilt = Number(this.frame.dataset.tilt) || 0;
+          const tiltRadians = tilt * Math.PI / 180;
+          const spanX = 2 * radius + cardWidth;
+          const spanY = cardHeight * Math.cos(tiltRadians) + 2 * radius * Math.abs(Math.sin(tiltRadians));
+          const fit = Math.min(1, (this.frame.clientWidth - 12) / spanX, (this.frame.clientHeight - 12) / spanY);
+          this.frame.style.setProperty("--carousel-card-width", `${cardWidth}px`);
+          this.camera.style.setProperty("--carousel-radius", `${radius}px`);
+          this.camera.style.setProperty("--carousel-tilt", `${tilt}deg`);
+          if (this.reducedMotion) this.camera.style.removeProperty("transform");
+          else this.camera.style.transform = `translate3d(0, 0, ${(-radius * fit).toFixed(2)}px) rotateX(${tilt}deg) scale(${fit.toFixed(3)})`;
+        }
+
+        updateControls(paused, message) {
+          this.gallery.classList.toggle("is-paused", paused);
+          this.toggle.setAttribute("aria-pressed", String(paused));
+          this.toggle.setAttribute("aria-label", paused ? "Resume screenshot rotation" : "Pause screenshot rotation");
+          this.toggle.textContent = paused ? "▶" : "Ⅱ";
+          if (message) this.status.textContent = message;
+        }
+
+        setPaused(paused) {
+          this.userPaused = paused;
+          this.syncPlayback();
+          this.updateControls(paused, paused ? "Screenshot rotation paused." : "Automatic screenshot rotation resumed.");
+        }
+
+        syncPlayback() {
+          const animation = this.animation();
+          if (this.userPaused || !this.isVisible || document.hidden || this.reducedMotion) animation?.pause();
+          else animation?.play();
+        }
+
+        show(direction) {
+          const animation = this.animation();
+          const duration = this.duration();
+          if (!animation || !Number.isFinite(duration) || duration <= 0 || !this.slides.length) return;
+          const index = (this.currentIndex() + direction + this.slides.length) % this.slides.length;
+          this.userPaused = true;
+          animation.pause();
+          animation.currentTime = ((this.slides.length - index) % this.slides.length) * duration / this.slides.length;
+          this.updateControls(true, `Showing FLAX SYSTEM screenshot ${index + 1} of ${this.slides.length}. Rotation paused.`);
+        }
+
+        bindControls() {
+          this.toggle.addEventListener("click", () => this.setPaused(this.toggle.getAttribute("aria-pressed") !== "true"));
+          this.previous?.addEventListener("click", () => this.show(-1));
+          this.next?.addEventListener("click", () => this.show(1));
+          this.gallery.addEventListener("keydown", event => {
+            if (event.key === "ArrowLeft") {
+              event.preventDefault();
+              this.show(-1);
+            } else if (event.key === "ArrowRight") {
+              event.preventDefault();
+              this.show(1);
+            }
+          });
+          this.frame.addEventListener("pointerdown", event => this.startDrag(event));
+          document.addEventListener("pointermove", event => this.moveDrag(event));
+          document.addEventListener("pointerup", event => this.finishDrag(event));
+          document.addEventListener("pointercancel", event => this.finishDrag(event));
+          this.frame.addEventListener("click", event => {
+            if (!this.suppressClick) return;
+            event.preventDefault();
+            event.stopPropagation();
+            this.suppressClick = false;
+          }, true);
+        }
+
+        startDrag(event) {
+          if (event.target.closest("button") || event.button !== 0) return;
+          const animation = this.animation();
+          if (!animation) return;
+          this.pointerStart = {
+            id: event.pointerId,
+            x: event.clientX,
+            time: Number(animation.currentTime || 0),
+            width: Math.max(this.frame.clientWidth, 1),
+            moved: false
+          };
+        }
+
+        moveDrag(event) {
+          if (!this.pointerStart || event.pointerId !== this.pointerStart.id) return;
+          const delta = event.clientX - this.pointerStart.x;
+          if (Math.abs(delta) <= 5) return;
+          this.pointerStart.moved = true;
+          const animation = this.animation();
+          const duration = this.duration();
+          this.userPaused = true;
+          animation?.pause();
+          this.gallery.classList.add("is-paused");
+          if (animation && duration > 0) animation.currentTime = this.pointerStart.time - delta / this.pointerStart.width * duration;
+        }
+
+        finishDrag(event) {
+          if (!this.pointerStart || event.pointerId !== this.pointerStart.id) return;
+          if (this.pointerStart.moved) {
+            this.suppressClick = true;
+            setTimeout(() => { this.suppressClick = false; }, 0);
+            this.updateControls(true, `Showing FLAX SYSTEM screenshot ${this.currentIndex() + 1} of ${this.slides.length}. Rotation paused.`);
+          }
+          this.pointerStart = null;
+        }
+      }
+
+      class SearchController {
+        constructor() {
+          this.engines = {
+            flaxgo: "https://flaxware.github.io/flaxgo?q=",
+            duckduckgo: "https://duckduckgo.com/?q=",
+            brave: "https://search.brave.com/search?q=",
+            startpage: "https://www.startpage.com/sp/search?query=",
+            wikipedia: "https://en.wikipedia.org/w/index.php?search=",
+            youtube: "https://www.youtube.com/results?search_query=",
+            reddit: "https://www.reddit.com/search/?q="
+          };
+          this.form = document.getElementById("searchForm");
+          this.query = document.getElementById("query");
+          this.engine = document.getElementById("engine");
+          this.restoreEngine();
+          this.form.addEventListener("submit", event => this.submit(event));
+          this.engine.addEventListener("change", () => this.saveEngine());
+          document.addEventListener("keydown", event => this.handleShortcut(event));
+        }
+
+        restoreEngine() {
+          try {
+            const saved = localStorage.getItem("flaxgo-engine");
+            if (saved && this.engines[saved]) this.engine.value = saved;
+          } catch (_) {}
+        }
+
+        saveEngine() {
+          try {
+            localStorage.setItem("flaxgo-engine", this.engine.value);
+          } catch (_) {}
+        }
+
+        submit(event) {
+          event.preventDefault();
+          const term = this.query.value.trim();
+          const base = this.engines[this.engine.value];
+          if (!term) {
+            this.query.focus();
+            return;
+          }
+          if (base) location.assign(base + encodeURIComponent(term));
+        }
+
+        handleShortcut(event) {
+          const target = event.target;
+          const typing = target instanceof HTMLElement &&
+            (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName));
+          if (event.key === "/" && !typing && !event.altKey && !event.ctrlKey && !event.metaKey) {
+            event.preventDefault();
+            this.query.focus();
+          }
+        }
+      }
+
+      class PrivacyChecks {
+        constructor() {
+          this.toggle = document.getElementById("checksToggle");
+          this.panel = document.getElementById("checksPanel");
+          this.toggle.addEventListener("click", () => this.togglePanel());
+          document.getElementById("readSignals").addEventListener("click", () => this.renderSignals());
+        }
+
+        togglePanel() {
+          const open = this.toggle.getAttribute("aria-expanded") !== "true";
+          this.toggle.setAttribute("aria-expanded", String(open));
+          this.panel.hidden = !open;
+        }
+
+        readSignals() {
+          const preference = query => {
+            try {
+              return matchMedia(query).matches ? "Yes" : "No";
+            } catch (_) {
+              return "Not available";
+            }
+          };
+          let timezone = "Not available";
+          try {
+            timezone = Intl.DateTimeFormat().resolvedOptions().timeZone || timezone;
+          } catch (_) {}
+          return [
+            ["Browser", navigator.userAgent],
+            ["Platform", navigator.userAgentData?.platform || navigator.platform],
+            ["Language", navigator.language],
+            ["Time zone", timezone],
+            ["Cookies enabled", navigator.cookieEnabled ? "Yes" : "No"],
+            ["Do Not Track", navigator.doNotTrack || "Not set"],
+            ["Logical CPU cores", navigator.hardwareConcurrency],
+            ["Approx. device memory (GB)", navigator.deviceMemory],
+            ["Screen size (CSS px)", `${screen.width} × ${screen.height}`],
+            ["Viewport size (CSS px)", `${innerWidth} × ${innerHeight}`],
+            ["Device pixel ratio", devicePixelRatio],
+            ["Dark color scheme", preference("(prefers-color-scheme: dark)")],
+            ["Reduced motion", preference("(prefers-reduced-motion: reduce)")],
+            ["Coarse pointer", preference("(pointer: coarse)")]
+          ].map(([label, value]) => [label, value === undefined || value === null || value === "" ? "Not available" : String(value)]);
+        }
+
+        renderSignals() {
+          const list = document.getElementById("signalList");
+          const rows = this.readSignals().map(([label, value]) => {
+            const row = document.createElement("div");
+            row.className = "local-row";
+            const name = document.createElement("span");
+            name.textContent = label;
+            const output = document.createElement("output");
+            output.textContent = value;
+            row.append(name, output);
+            return row;
+          });
+          list.replaceChildren(...rows);
+        }
+      }
+
+      class FlaxwareSite {
+        constructor() {
+          new AtomFluxBackground(document.getElementById("threadCanvas"));
+          new PointerTiltEffect(".project, .tool, .contact-box");
+          new ScreenshotGallery();
+          new SearchController();
+          new PrivacyChecks();
+          document.getElementById("year").textContent = new Date().getFullYear();
+        }
+      }
+
+      new FlaxwareSite();
     })();
   </script>
 </body>
